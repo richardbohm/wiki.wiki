@@ -15,8 +15,31 @@ AVAILABLE DISK SELECTIONS:
           /pci@1c,600000/scsi@2/sd@3,0
 Specify disk (enter its number): 
 ```
+CTRL+C to exit
 
+Displaying Disk Slice Information
 
+```bash
+Searching for disks...done
+Specify disk (enter its number):3
+Selecting c2t3d0
+format> partition
+partition> print
+Current partition table (c2t3d0):
+Total disk cylinders available: 14087 + 2 (reserved cylinders)
+
+Part      Tag    Flag     Cylinders         Size            Blocks
+  0       root    wm       0 - 14086      136.71GB    (14087/0/0) 286698624
+  1       swap    wu       0                0         (0/0/0)             0
+  2     backup    wu       0 - 14086      136.71GB    (14087/0/0) 286698624
+  3 unassigned    wm       0                0         (0/0/0)             0
+  4 unassigned    wm       0                0         (0/0/0)             0
+  5 unassigned    wm       0                0         (0/0/0)             0
+  6        usr    wm       0                0         (0/0/0)             0
+  7 unassigned    wm       0                0         (0/0/0)             0
+partition> q
+format> q
+```
 
 
 
