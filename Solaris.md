@@ -2,9 +2,9 @@ Commands:
 
 
 See disks:
-```bash
+`bash
 # format
-```
+`
 
 
 
