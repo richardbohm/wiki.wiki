@@ -41,6 +41,13 @@ partition> q
 format> q
 ```
 
+Creating ZFS Storage Pools
+```bash
+zpool create tank c1t0d0 c1t1d0  //create pool consisting of two disk
+zpool create tank mirror c1d0 c2d0  //create mirror pool
+```
+
+
 
 
 ```bash
