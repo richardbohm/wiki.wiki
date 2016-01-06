@@ -43,8 +43,40 @@ format> q
 
 Creating ZFS Storage Pools
 ```bash
-zpool create tank c1t0d0 c1t1d0  //create pool consisting of two disk
-zpool create tank mirror c1d0 c2d0  //create mirror pool
+zpool create tank c1t0d0 c1t1d0  //create pool called tank consisting of two disk
+zpool create tank mirror c1d0 c2d0  //create mirror pool called tank
+
+EXAMPLE:
+root@solaris-live:/prod# zpool create vpool mirror  c2t1d0 c2t2d0
+root@solaris-live:/prod# zpool list
+NAME    SIZE  ALLOC   FREE  CAP  DEDUP  HEALTH  ALTROOT
+rpool  15.6G  7.90G  7.72G  50%  1.00x  ONLINE  -
+vpool  3.97G   152K  3.97G   0%  1.00x  ONLINE  -
+root@solaris-live:/prod# zpool status
+  pool: rpool
+ state: ONLINE
+  scan: none requested
+config:
+
+	NAME      STATE     READ WRITE CKSUM
+	rpool     ONLINE       0     0     0
+	  c2t0d0  ONLINE       0     0     0
+
+errors: No known data errors
+
+  pool: vpool
+ state: ONLINE
+  scan: none requested
+config:
+
+	NAME        STATE     READ WRITE CKSUM
+	vpool       ONLINE       0     0     0
+	  mirror-0  ONLINE       0     0     0
+	    c2t1d0  ONLINE       0     0     0
+	    c2t2d0  ONLINE       0     0     0
+
+errors: No known data errors
+
 ```
 
 
