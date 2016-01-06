@@ -45,8 +45,10 @@ Creating ZFS Storage Pools
 ```bash
 zpool create tank c1t0d0 c1t1d0  //create pool called tank consisting of two disk
 zpool create tank mirror c1d0 c2d0  //create mirror pool called tank
+```
 
 EXAMPLE:
+```bash
 root@solaris-live:/prod# zpool create vpool mirror  c2t1d0 c2t2d0
 root@solaris-live:/prod# zpool list
 NAME    SIZE  ALLOC   FREE  CAP  DEDUP  HEALTH  ALTROOT
@@ -78,9 +80,47 @@ config:
 errors: No known data errors
 
 ```
+Adding, removing disks from pool
+```bash
+root@solaris-live:/prod# zpool add vpool c2t3d0
+vdev verification failed: use -f to override the following errors:
+mismatched replication level: pool uses mirror and new vdev is disk
+Unable to build pool from specified devices: invalid vdev configuration
+root@solaris-live:/prod# zpool add -f vpool c2t3d0
+root@solaris-live:/prod# zpool status vpool
+  pool: vpool
+ state: ONLINE
+  scan: none requested
+config:
 
+	NAME        STATE     READ WRITE CKSUM
+	vpool       ONLINE       0     0     0
+	  mirror-0  ONLINE       0     0     0
+	    c2t1d0  ONLINE       0     0     0
+	    c2t2d0  ONLINE       0     0     0
+	  c2t3d0    ONLINE       0     0     0
 
+errors: No known data errors
 
+```
+And now remove disk c2t2d0 from pool (can only detach the disk which is replicated):
+    
+```bash
+root@solaris-live:/prod# zpool detach vpool c2t2d0
+root@solaris-live:/prod# zpool status vpool
+  pool: vpool
+ state: ONLINE
+  scan: none requested
+config:
+
+	NAME      STATE     READ WRITE CKSUM
+	vpool     ONLINE       0     0     0
+	  c2t1d0  ONLINE       0     0     0
+	  c2t3d0  ONLINE       0     0     0
+
+errors: No known data errors
+
+```
 
 ```bash
 ```
