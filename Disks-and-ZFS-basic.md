@@ -1,4 +1,3 @@
-Commands:
 
 
 See disks:
@@ -121,6 +120,24 @@ config:
 errors: No known data errors
 
 ```
+
+Replacing devices
+```bash
+root@solaris-live:/prod# zpool replace vpool c2t1d0 c2t2d0
+root@solaris-live:/prod# zpool status vpool
+  pool: vpool
+ state: ONLINE
+  scan: resilvered 62.5K in 0h0m with 0 errors on Wed Jan  6 13:58:08 2016
+config:
+
+	NAME      STATE     READ WRITE CKSUM
+	vpool     ONLINE       0     0     0
+	  c2t2d0  ONLINE       0     0     0
+	  c2t3d0  ONLINE       0     0     0
+
+errors: No known data errors
+```
+
 
 ```bash
 ```
