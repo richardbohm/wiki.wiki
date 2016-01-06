@@ -5,5 +5,6 @@ Solaris
 * [zfs mountpoint](https://github.com/richardbohm/wiki/wiki/zfs-mountpoint)
 * [zfs quota](https://github.com/richardbohm/wiki/wiki/zfs-quota)
 * [Zones](https://github.com/richardbohm/wiki/wiki/Zones)
+* [Snapshots and Clones](https://github.com/richardbohm/wiki/wiki/snapshots-and-clones)
 
 Java
