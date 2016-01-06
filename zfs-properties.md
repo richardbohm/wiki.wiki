@@ -1,5 +1,5 @@
 display all properties of pool:
-```bash
+```sh
 # zpool get all vpool
 NAME   PROPERTY       VALUE                 SOURCE
 vpool  allocated      103K                  -
