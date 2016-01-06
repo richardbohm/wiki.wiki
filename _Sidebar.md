@@ -1,5 +1,5 @@
 Solaris
-* [disk](https://github.com/richardbohm/wiki/wiki)
+* [disks and zfs basic](https://github.com/richardbohm/wiki/wiki/Disks-and-ZFS-basic)
 * zfs
 
 Java
