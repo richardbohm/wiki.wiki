@@ -138,6 +138,10 @@ config:
 errors: No known data errors
 ```
 
+Destroying pool
+```sh
+root@solaris-live:~# zpool destroy vpool
+root@solaris-live:~# zpool status vpool
+cannot open 'vpool': no such pool
 
-```bash
 ```
