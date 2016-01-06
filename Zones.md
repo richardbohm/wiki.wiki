@@ -117,9 +117,38 @@ root@solaris-live:~#
 
 ```
 
-
+Now we can access the zone: (for the first time we configure users, network etc. - same as during solaris installation)
 ```Shell
+sudo zlogin -C zone1
 ```
+exitting zone
+```Shell
+oracle@zone1:~$ hostname
+zone1
+oracle@zone1:~$ exit
+logout
+
+zone1 console login: ~.
+[Connection to zone 'zone1' console closed]
+root@solaris-live:~# hostname
+solaris-live
+root@solaris-live:~# 
+
+```
+
+Uninstalling and deleting zone oca17:
+```Shell
+$ sudo zoneadm -z oca17 uninstall
+Are you sure you want to uninstall zone oca17 (y/[n])? Y
+Progress being logged to /var/log/zones/zoneadm.20130129T085457Z.oca17.uninstall
+$ sudo zonecfg -z oca17 delete
+Are you sure you want to delete zone oca17 (y/[n])? Y
+Found user in files repository.
+$ zoneadm list -cv
+ID NAME STATUS PATH BRAND IP
+0 global running / solaris shared
+```
+
 
 ```Shell
 ```
