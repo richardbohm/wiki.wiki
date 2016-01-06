@@ -15,6 +15,19 @@ root@solaris-live:/vpool#
 ```
 
 
+Unmounting - using /test or vpool/test - both works
+```sh
+root@solaris-live:/vpool# zfs mount | grep vpool
+vpool                           /vpool
+vpool/prod                      /prod
+vpool/prod2                     /test
+root@solaris-live:/vpool# zfs unmount /test
+root@solaris-live:/vpool# zfs mount | grep vpool
+vpool                           /vpool
+vpool/prod                      /prod
+root@solaris-live:/vpool# 
 
-```bash
+```
+
+```sh
 ```
