@@ -100,9 +100,26 @@ root@solaris-live:~#
 
 ```
 
+Zone is installed, now it is needed to be booted
 ```Shell
+root@solaris-live:~# zoneadm list -cv
+  ID NAME             STATUS      PATH                         BRAND      IP    
+   0 global           running     /                            solaris    shared
+   - voice            installed   /rpool/voice                 solaris    excl  
+   - zone1            installed   /prod/zone1                  solaris    excl  
+root@solaris-live:~# zoneadm -z zone1 boot
+root@solaris-live:~# zoneadm list -cv
+  ID NAME             STATUS      PATH                         BRAND      IP    
+   0 global           running     /                            solaris    shared
+   1 zone1            running     /prod/zone1                  solaris    excl  
+   - voice            installed   /rpool/voice                 solaris    excl  
+root@solaris-live:~# 
+
 ```
 
+
+```Shell
+```
 
 ```Shell
 ```
