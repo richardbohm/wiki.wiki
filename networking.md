@@ -159,10 +159,44 @@ net0/v4static     transmit   rw   on              --              on            
 net0/v4static     zone       rw   global          --              global          --
 ```
 
+To create an IP interface, you need a data link that isn’t yet initialized as one: (net1 data-link already exist)
+```Shell
+$ sudo create-ip net1
+
+```
+
+
+To make it active,
+you can add an address object to it, including an IP address and a name for the
+address object:
+```Shell
+$ sudo ipadm create-addr -T static -a 10.0.2.41/8 net1/oca0
+$ ipadm show-if
+```
+
+## Virtualizing
+
+### Managing Virtual Data Links
+To create a VNIC, you need two things: a physical link or etherstub to provide a
+connection to a network and a name for the VNIC
+
+
+```Shell
+oot@solaris-live:~# dladm create-etherstub net1
+root@solaris-live:~# ipadm show-if
+IFNAME     CLASS    STATE    ACTIVE OVER
+lo0        loopback ok       yes    --
+net0       ip       ok       yes    --
+root@solaris-live:~# dladm show-link
+LINK                CLASS     MTU    STATE    OVER
+net0                phys      1500   up       --
+net1                etherstub 9000   unknown  --
+
+```
+
 
 ```Shell
 ```
-
 
 
 ```Shell
