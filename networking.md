@@ -99,6 +99,9 @@ net0     flowctrl        rw   no           no           bi        no,tx,rx,bi,
 ...                                                                  pfc,auto 
 
 ```
+The DUPLEX mode tells you whether the interface can handle inbound and outbound
+network traffic simultaneously. At half-duplex, the interface must switch between
+the two modes.
 
 ```Shell
 ```
