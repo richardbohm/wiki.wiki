@@ -34,14 +34,40 @@ devices, such as hubs and simple switches, support connecting machines into loca
 area networks (LANs).
 
 ```Shell
-root@solaris-live:~# dladm show-link
+root@solaris-live:~# dladm show-link   
 LINK                CLASS     MTU    STATE    OVER
 net0                phys      1500   up       --
 
 ```
+Maximum Transmission
+Unit (MTU) or frame size
 
 
+### Internet Protocol Layer
+To connect machines on different
+networks, you need the Internet Protocol layer, also known as Layer 3. The IP
+layer defines address schemes that allow each host to identify itself, the network it
+is connected to, and a mask value that divides a given IP address into its host and
+station elements.
+
+Using
+the ipadm utility, you can observe both the data links available to the IP layer and
+the addresses assigned to them
 ```Shell
+root@solaris-live:~# ipadm show-if
+IFNAME     CLASS    STATE    ACTIVE OVER
+lo0        loopback ok       yes    --
+net0       ip       ok       yes    --
+
+root@solaris-live:~# ipadm show-addr
+ADDROBJ           TYPE     STATE        ADDR
+lo0/v4            static   ok           127.0.0.1/8
+net0/v4           dhcp     ok           10.0.0.42/24
+net0/v4static     static   ok           192.168.0.100/24
+lo0/v6            static   ok           ::1/128
+net0/v6           addrconf ok           fe80::20c:29ff:fef6:43af/10
+net0/v6           addrconf ok           2a00:1028:96c9:412e:20c:29ff:fef6:43af/64
+
 ```
 
 
