@@ -135,7 +135,27 @@ IP Objects Supported by the ipadm Utility
 | ipmp | IP multipathing | Provides a failover group |
 | vni | Virtual network interface | Emulates a legacy link interface |
 
+To see the properties associated with an address object, use the ipadm showaddrprop
+command:
 ```Shell
+root@solaris-live:~# ipadm show-addr
+ADDROBJ           TYPE     STATE        ADDR
+lo0/v4            static   ok           127.0.0.1/8
+net0/v4           dhcp     ok           10.0.0.42/24
+net0/v4static     static   ok           192.168.0.100/24
+lo0/v6            static   ok           ::1/128
+net0/v6           addrconf ok           fe80::20c:29ff:fef6:43af/10
+net0/v6           addrconf ok           2a00:1028:96c9:412e:20c:29ff:fef6:43af/64
+
+root@solaris-live:~# ipadm show-addrprop net0/v4static
+ADDROBJ           PROPERTY   PERM CURRENT         PERSISTENT      DEFAULT         POSSIBLE
+net0/v4static     broadcast  r-   192.168.0.255   --              192.168.0.255   --
+net0/v4static     deprecated rw   off             --              off             on,off
+net0/v4static     prefixlen  rw   24              --              24              1-30,32
+net0/v4static     private    rw   off             --              off             on,off
+net0/v4static     reqhost    r-   --              --              --              --
+net0/v4static     transmit   rw   on              --              on              on,off
+net0/v4static     zone       rw   global          --              global          --
 ```
 
 
