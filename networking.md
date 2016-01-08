@@ -84,7 +84,20 @@ net0/v6           addrconf ok           2a00:1028:96c9:412e:20c:29ff:fef6:43af/6
 | vnic | Virtual NIC | Creates a logical network stack |
 | wifi | Wireless access | Accesses wireless media |
 
+show all properties data-link
 ```Shell
+root@solaris-live:~# dladm show-linkprop net0
+LINK     PROPERTY        PERM VALUE        EFFECTIVE    DEFAULT   POSSIBLE
+net0     speed           r-   1000         1000         1000      -- 
+net0     autopush        rw   --           --           --        -- 
+net0     zone            rw   --           --           --        -- 
+net0     duplex          r-   full         full         full      half,full 
+net0     state           r-   up           up           up        up,down 
+net0     adv_autoneg_cap rw   1            1            1         1,0 
+net0     mtu             rw   1500         1500         1500      1500-16362 
+net0     flowctrl        rw   no           no           bi        no,tx,rx,bi,
+...                                                                  pfc,auto 
+
 ```
 
 ```Shell
