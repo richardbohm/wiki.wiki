@@ -71,6 +71,19 @@ net0/v6           addrconf ok           2a00:1028:96c9:412e:20c:29ff:fef6:43af/6
 ```
 
 
+### Working with Data Links
+|dladm Object Name | Type | Description |
+| ------------- |:-------------:| -----:|
+| aggr | Link aggregation | Combines multiple links into one virtual link |
+| bridge | Virtual bridge | Connects two networks into a virtual single medium |
+| etherstub | Virtual switch | Connects two or more data links |
+| iptun | IP tunnel | Connects two disjointed IP networks |
+| part | Infiniband partition link | Subdivides an Infiniband physical link |
+| secobj | Security object | Stores passkeys used for Wi-Fi |
+| vlan | Virtual LAN | Divides a network into virtual domains |
+| vnic | Virtual NIC | Creates a logical network stack |
+| wifi | Wireless access | Accesses wireless media |
+
 ```Shell
 ```
 
