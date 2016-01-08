@@ -103,5 +103,46 @@ The DUPLEX mode tells you whether the interface can handle inbound and outbound
 network traffic simultaneously. At half-duplex, the interface must switch between
 the two modes.
 
+
+### Working with IP Interfaces
+
+properties of an interface:
+```Shell
+root@solaris-live:~# ipadm show-ifprop net0
+IFNAME      PROPERTY        PROTO PERM CURRENT    PERSISTENT DEFAULT    POSSIBLE
+net0        arp             ipv4  rw   on         --         on         on,off
+net0        forwarding      ipv4  rw   off        --         off        on,off
+net0        metric          ipv4  rw   0          --         0          --
+net0        mtu             ipv4  rw   1500       --         1500       68-1500
+net0        exchange_routes ipv4  rw   on         --         on         on,off
+net0        usesrc          ipv4  rw   none       --         none       --
+net0        forwarding      ipv6  rw   off        --         off        on,off
+net0        metric          ipv6  rw   0          --         0          --
+net0        mtu             ipv6  rw   1492       --         1500       1280-1500
+net0        nud             ipv6  rw   on         --         on         on,off
+net0        exchange_routes ipv6  rw   on         --         on         on,off
+net0        usesrc          ipv6  rw   none       --         none       --
+net0        group           ip    rw   --         --         --         --
+net0        standby         ip    rw   off        --         off        on,off
+
+```
+IP Objects Supported by the ipadm Utility
+| ipadm Object Name | Type | Description |
+| ------------- |:-------------:| -----:|
+|addr | IP address | Defines static IPv4 or IPv6 address assignment |
+| if | Data link interface | Describes a usable Layer 2 object |
+| ip | IP interface | Provides an IPv4/IPv6 addressable object |
+| ipmp | IP multipathing | Provides a failover group |
+| vni | Virtual network interface | Emulates a legacy link interface |
+
+```Shell
+```
+
+
+```Shell
+```
+
+
+
 ```Shell
 ```
