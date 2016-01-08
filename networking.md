@@ -180,7 +180,7 @@ $ ipadm show-if
 To create a VNIC, you need two things: a physical link or etherstub to provide a
 connection to a network and a name for the VNIC
 
-
+Creating an etherstub and three VNIC over that etherstub:
 ```Shell
 oot@solaris-live:~# dladm create-etherstub net1
 root@solaris-live:~# ipadm show-if
@@ -191,6 +191,69 @@ root@solaris-live:~# dladm show-link
 LINK                CLASS     MTU    STATE    OVER
 net0                phys      1500   up       --
 net1                etherstub 9000   unknown  --
+
+
+root@solaris-live:~# dladm create-vnic -l net1 test1
+root@solaris-live:~# dladm create-vnic -l net1 test2
+root@solaris-live:~# dladm create-vnic -l net1 test3
+
+root@solaris-live:~# dladm show-vnic
+LINK                OVER              SPEED  MACADDRESS        MACADDRTYPE VIDS
+test1               net1              40000  2:8:20:62:35:2b   random      0
+test2               net1              40000  2:8:20:31:a1:1    random      0
+test3               net1              40000  2:8:20:e6:93:2c   random      0
+
+root@solaris-live:~# dladm show-link
+LINK                CLASS     MTU    STATE    OVER
+net0                phys      1500   up       --
+net1                etherstub 9000   unknown  --
+test1               vnic      9000   up       net1
+test2               vnic      9000   up       net1
+test3               vnic      9000   up       net1
+
+
+```
+
+### Managing Virtual IP Interfaces
+From an IP layer perspective, a VNIC is just an object that can be plumbed as an IP
+interface. The ipadm create-ip command makes no distinction among the Layer 2
+virtual objects that behave as data links:
+
+```Shell
+root@solaris-live:~# ipadm create-ip test1
+root@solaris-live:~# ipadm create-ip test2
+root@solaris-live:~# ipadm create-ip test3
+
+root@solaris-live:~# ipadm show-if
+IFNAME     CLASS    STATE    ACTIVE OVER
+lo0        loopback ok       yes    --
+net0       ip       ok       yes    --
+test1      ip       down     no     --
+test2      ip       down     no     --
+test3      ip       down     no     --
+
+```
+
+### Managing IP Address Objects
+```Shell
+root@solaris-live:~# ipadm create-addr -T static -a 192.168.20.20 test1/x1
+root@solaris-live:~# ipadm create-addr -T static -a 192.168.25.25 test2
+test2/v4
+root@solaris-live:~# ping 192.168.20.255
+192.168.20.255 is alive
+root@solaris-live:~# ping 192.168.20.20
+192.168.20.20 is alive
+
+root@solaris-live:~# ipadm show-addr
+ADDROBJ           TYPE     STATE        ADDR
+lo0/v4            static   ok           127.0.0.1/8
+net0/v4           dhcp     ok           10.0.0.42/24
+net0/v4static     static   ok           192.168.0.100/24
+test1/x1          static   ok           192.168.20.20/24
+test2/v4          static   ok           192.168.25.25/24
+lo0/v6            static   ok           ::1/128
+net0/v6           addrconf ok           fe80::20c:29ff:fef6:43af/10
+net0/v6           addrconf ok           2a00:1028:96c9:412e:20c:29ff:fef6:43af/64
 
 ```
 
