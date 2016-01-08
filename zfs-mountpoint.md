@@ -29,5 +29,7 @@ root@solaris-live:/vpool#
 
 ```
 
+Destroy zfs
 ```sh
+# zfs destroy vpool/test
 ```
