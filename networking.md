@@ -126,10 +126,11 @@ net0        group           ip    rw   --         --         --         --
 net0        standby         ip    rw   off        --         off        on,off
 
 ```
-IP Objects Supported by the ipadm Utility
+IP Objects Supported by the ipadm Utility:
+
 | ipadm Object Name | Type | Description |
 | ------------- |:-------------:| -----:|
-|addr | IP address | Defines static IPv4 or IPv6 address assignment |
+| addr | IP address | Defines static IPv4 or IPv6 address assignment |
 | if | Data link interface | Describes a usable Layer 2 object |
 | ip | IP interface | Provides an IPv4/IPv6 addressable object |
 | ipmp | IP multipathing | Provides a failover group |
