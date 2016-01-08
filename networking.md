@@ -25,8 +25,19 @@ net0   Comtrend             255.255.255.255          38:72:c0:4c:7c:3f
 
 ```
 
+### Data-Link Layer
+data link layer is responsible for communications
+between systems on the same local network
+the data link layer provides the means to implement the ARP cache
+The data link layer is also known as Layer 2, and it is where many network
+devices, such as hubs and simple switches, support connecting machines into local
+area networks (LANs).
 
 ```Shell
+root@solaris-live:~# dladm show-link
+LINK                CLASS     MTU    STATE    OVER
+net0                phys      1500   up       --
+
 ```
 
 
